@@ -19,7 +19,7 @@ describe("OldResume.astro", () => {
   it("names the hidden trigger for assistive tech, per language", async () => {
     expect(await render("en")).toContain('aria-label="psst… a secret: my old creative résumé"');
     const pt = await render("pt");
-    expect(pt).toContain('aria-label="psst… um segredo: meu antigo currículo criativo"');
+    expect(pt).toContain('aria-label="psiu… um segredo: meu antigo currículo criativo"');
     expect(pt).toContain("curriculo_FINAL_v3_agoravai.gif");
   });
 
