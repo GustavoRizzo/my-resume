@@ -24,5 +24,15 @@
     "label": "Language",
     "english": "English",
     "portuguese": "Portuguese"
+  },
+  "oldResume": {
+    "trigger": "psst… a secret: my old creative résumé",
+    "hint": "psst… click to find out 👀",
+    "fileName": "resume_FINAL_v3_this_time_for_real.gif",
+    "introWhat": "🎨 Whenever I applied somewhere less formal, the kind of place that would see value in a résumé more fun than a dull Word doc 📄, this is the one I sent. 📨",
+    "introWhy": "🏆 I might not have been the most qualified candidate they had ever seen, but I would surely be the most memorable résumé they had ever received. 😄",
+    "introPrivacy": "🕶️ Personal data censored.",
+    "alt": "My old creative résumé, in Portuguese, with an animated pixel-art avatar that looks around and winks: control and automation engineering at PUC-Rio, experience at Stone and at the LIRA lab, English and Spanish, programming and software skills, and extracurriculars such as founding the IEEE PUC-Rio student branch and being a fire brigade volunteer. Address, phones, email and birth date are covered by black bars.",
+    "introInterviews": "🎤 And I have to say: this résumé has already landed me a few good interviews! 🤝"
   }
 }

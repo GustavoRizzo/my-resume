@@ -11,6 +11,7 @@ const experiences = [
     company_logo: "logo-acme.jpg",
     company_url: "https://acme.test",
     initial_date: "2024-06-15",
+    old_resume_below: true,
   },
   {
     title: "Intern",
@@ -63,6 +64,16 @@ describe("CareerTimeline.astro", () => {
   it("marks the start date up as a machine-readable <time>", async () => {
     const html = await render("en");
     expect(html).toMatch(/<time class="date-pill" datetime="2024-06-15"[^>]*>JUN 2024<\/time>/);
+  });
+
+  it("hides the old résumé easter egg only below the flagged entry", async () => {
+    const html = await render("en");
+    expect(html.match(/data-old-resume(?=[\s>])/g)).toHaveLength(1);
+    // inside the first <li> (the flagged one), before the second starts
+    const [first, second] = html.split(/<li class="rb-item/).slice(1);
+    expect(first).toMatch(/^ has-old-resume"/);
+    expect(first).toContain("data-old-resume");
+    expect(second).not.toContain("has-old-resume");
   });
 
   it("staggers reveal delays by 200ms per item", async () => {

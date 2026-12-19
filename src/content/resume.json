@@ -91,7 +91,8 @@
         "text": "Accountable for the enhancement and maintenance of web applications utilized by both external end-users and internal clients within the company. Stack: Azure, C# (.Net Core), Asp.Net and VUE.js.",
         "company_logo": "logo-ativa.jpg",
         "company_url": "https://www.ativainvestimentos.com.br/",
-        "initial_date": "2018-01-01"
+        "initial_date": "2018-01-01",
+        "old_resume_below": true
       },
       {
         "title": "DATA ANALYST IN LOGISTICS",
@@ -211,7 +212,8 @@
         "text": "Responsável pela evolução e manutenção tanto de aplicações utilizadas pelos clientes da empresa quanto das plataformas internas dos funcionários. Stack: Azure, C# (.Net Core), Asp.Net e VUE.js.",
         "company_logo": "logo-ativa.jpg",
         "company_url": "https://www.ativainvestimentos.com.br/",
-        "initial_date": "2018-01-01"
+        "initial_date": "2018-01-01",
+        "old_resume_below": true
       },
       {
         "title": "ANALISTA DE DADOS EM LOGÍSTICA",

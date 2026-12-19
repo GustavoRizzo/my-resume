@@ -24,5 +24,15 @@
     "label": "Idioma",
     "english": "Inglês",
     "portuguese": "Português"
+  },
+  "oldResume": {
+    "trigger": "psst… um segredo: meu antigo currículo criativo",
+    "hint": "psst… clique e descubra 👀",
+    "fileName": "curriculo_FINAL_v3_agoravai.gif",
+    "introWhat": "🎨 Sempre que eu me candidatava a um lugar menos formal, que veria valor em receber um currículo mais divertido do que um Word sem graça 📄, era este que eu mandava. 📨",
+    "introWhy": "🏆 Eu podia não ser o candidato mais capacitado que eles já tinham visto, mas, com certeza, seria o currículo mais memorável que já receberam. 😄",
+    "introPrivacy": "🕶️ Dados pessoais censurados.",
+    "alt": "Meu antigo currículo criativo, com um avatar em pixel art animado que olha para os lados e pisca: Engenharia de Controle e Automação na PUC-Rio, experiências na Stone e no laboratório LIRA, inglês e espanhol, linguagens e softwares, e atividades extracurriculares como a fundação do ramo estudantil do IEEE PUC-Rio e a brigada de incêndio. Endereço, telefones, e-mail e data de nascimento estão cobertos por tarjas pretas.",
+    "introInterviews": "🎤 E preciso dizer: este currículo já me rendeu algumas boas entrevistas! 🤝"
   }
 }

@@ -1,0 +1,257 @@
+@use "../../styles/variables" as *;
+
+// Trigger: a tiny knot on the timeline line, in the gap below the entry that
+// carries `old_resume_below` (see CareerTimeline, which widens that gap to
+// var(--space-48) + var(--space-24)). Easy to miss on purpose: an 8px dot in
+// the line's colour, slowly breathing. Hovering or keyboard focus reveals it.
+$knot-size: 8px;
+$hit-size: 24px; // WCAG 2.2 minimum target size
+
+.old-resume {
+    position: absolute;
+    // centred on the line (var(--border-thick) wide at the li's left edge),
+    // var(--space-24) below the entry's text and var(--space-48) above the
+    // next entry
+    left: calc(var(--border-thick) / 2);
+    bottom: var(--space-48);
+    transform: translate(-50%, 50%);
+
+    &__trigger {
+        position: relative;
+        display: grid;
+        place-items: center;
+        box-sizing: border-box;
+        width: $hit-size;
+        height: $hit-size;
+        padding: 0;
+        background: none;
+        border: none;
+        border-radius: var(--radius-full);
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: var(--border-thick) solid var(--color-highlight-2);
+            outline-offset: 2px;
+        }
+
+        // found it: the knot grows and blinks fast, as if calling for a click
+        &:hover .old-resume__knot,
+        &:focus-visible .old-resume__knot {
+            animation-duration: 0.6s;
+            transform: scale(2);
+        }
+
+        &:hover .old-resume__hint,
+        &:focus-visible .old-resume__hint {
+            opacity: 1;
+            transform: translate(0, -50%);
+        }
+    }
+
+    &__knot {
+        box-sizing: border-box;
+        width: $knot-size;
+        height: $knot-size;
+        border-radius: var(--radius-full);
+        background: var(--color-highlight-2);
+        transition: transform var(--duration-base) var(--ease-out);
+        animation: old-resume-breathe 3s ease-in-out infinite;
+    }
+
+    // "psst… click to find out 👀": an invitation in the date pills' style,
+    // so it reads clearly once revealed
+    &__hint {
+        position: absolute;
+        top: 50%;
+        left: calc(100% + var(--space-8));
+        white-space: nowrap;
+        padding: var(--space-4) var(--space-12);
+        border-radius: var(--radius-full);
+        background: var(--color-highlight-2);
+        color: var(--color-text-on-accent);
+        font-family: var(--font-mono);
+        font-size: var(--fs-sm);
+        font-weight: var(--fw-bold);
+        line-height: var(--lh-snug);
+        box-shadow: var(--shadow-lift);
+        opacity: 0;
+        transform: translate(calc(-1 * var(--space-4)), -50%);
+        transition: opacity var(--duration-base) ease,
+            transform var(--duration-base) var(--ease-out);
+        pointer-events: none;
+    }
+}
+
+/* --- Dialog: an old file opened in a dusty viewer --- */
+.old-resume__dialog {
+    width: min(92vw, 52rem);
+    max-width: calc(100vw - 2 * var(--space-16));
+    max-height: 90vh;
+    padding: 0;
+    border: var(--border-heavy) solid var(--color-highlight-2);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--shadow-lift);
+    overflow: hidden;
+
+    &::backdrop {
+        background: var(--scrim);
+    }
+
+    &[open] {
+        animation: old-resume-pop var(--duration-base) var(--ease-out);
+    }
+}
+
+.old-resume__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(90vh - 2 * var(--border-heavy));
+}
+
+.old-resume__titlebar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    padding: var(--space-4) var(--space-4) var(--space-4) var(--space-16);
+    background: var(--color-surface-sunken);
+    border-bottom: var(--border-thick) solid var(--color-border);
+}
+
+.old-resume__dots {
+    display: inline-flex;
+    gap: var(--space-4);
+
+    i {
+        width: 10px;
+        aspect-ratio: 1;
+        border-radius: var(--radius-full);
+        background: var(--window-close);
+
+        &:nth-child(2) {
+            background: var(--window-minimize);
+        }
+
+        &:nth-child(3) {
+            background: var(--window-zoom);
+        }
+    }
+}
+
+.old-resume__filename {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-regular);
+    color: var(--color-text-secondary);
+}
+
+.old-resume__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--size-target);
+    height: var(--size-target);
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: background var(--duration-fast) ease, color var(--duration-fast) ease;
+
+    svg {
+        width: var(--space-24);
+        height: var(--space-24);
+        transition: transform var(--duration-base) ease;
+    }
+
+    &:hover svg {
+        transform: rotate(90deg);
+    }
+
+    &:hover,
+    &:focus-visible {
+        color: var(--color-text);
+        background: var(--color-surface-raised);
+    }
+}
+
+.old-resume__body {
+    overflow-y: auto;
+    padding: var(--space-24);
+}
+
+.old-resume__intro {
+    display: grid;
+    gap: var(--space-8);
+    margin: 0 0 var(--space-24);
+    color: var(--color-text-secondary);
+    max-inline-size: var(--measure);
+
+    p {
+        margin: 0;
+    }
+}
+
+// The scan as a sheet of paper taped to the screen, slightly crooked.
+.old-resume__paper {
+    position: relative;
+    margin: var(--space-16) auto var(--space-8);
+    width: min(100%, 836px);
+    transform: rotate(-1.2deg);
+    box-shadow: var(--shadow-lift);
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    // a strip of tape holding it up
+    &::before {
+        content: "";
+        position: absolute;
+        top: calc(-1 * var(--space-12));
+        left: 50%;
+        width: 7rem;
+        height: var(--space-24);
+        transform: translateX(-50%) rotate(2deg);
+        background: color-mix(in oklch, var(--color-highlight-2) 45%, transparent);
+        z-index: var(--z-raised);
+    }
+}
+
+// slow blink: fades almost out and back, once every 3s
+@keyframes old-resume-breathe {
+    50% {
+        opacity: 0.2;
+    }
+}
+
+@keyframes old-resume-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.96) rotate(1deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .old-resume__knot,
+    .old-resume__trigger:is(:hover, :focus-visible) .old-resume__knot,
+    .old-resume__dialog[open] {
+        animation: none;
+    }
+
+    .old-resume__knot,
+    .old-resume__hint,
+    .old-resume__close svg {
+        transition: none;
+    }
+}

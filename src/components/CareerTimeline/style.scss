@@ -49,6 +49,11 @@ $logo-offset: $logo-radio + $logo-border-width;
             padding-bottom: var(--space-48);
             position: relative;
 
+            // the old résumé easter egg sits in this gap: a little extra room
+            &.has-old-resume {
+                padding-bottom: calc(var(--space-48) + var(--space-24));
+            }
+
             // start hidden, reveal one-by-one once the list scrolls into view
             opacity: 0;
             transform: translateY(28px);

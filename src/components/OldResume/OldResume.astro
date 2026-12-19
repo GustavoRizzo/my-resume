@@ -1,0 +1,93 @@
+---
+// Easter egg: the old "creative résumé", the animated one sent to the less
+// formal openings. Hidden as a tiny knot on the timeline line, so only those
+// who know it is there (or look very closely) find it. Self-contained
+// (trigger + dialog + script); CareerTimeline places it via the
+// `old_resume_below` content field.
+import "./style.scss";
+import { t, type Lang } from "../../i18n";
+// A GIF on purpose: the pixel-art avatar looks around and winks, which is the
+// whole charm. Served as is (no astro:assets conversion, which would drop the
+// animation). Address, phones, email and birth date are blacked out in the
+// first frame; the animation frames only touch the avatar.
+import oldResume from "../../assets/old-creative-resume.gif";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const dialogId = `old-resume-${lang}`;
+const titleId = `${dialogId}-title`;
+---
+
+<div class="old-resume" data-old-resume>
+  <button
+    type="button"
+    class="old-resume__trigger"
+    aria-label={t(lang, "oldResume.trigger")}
+    aria-haspopup="dialog"
+    aria-controls={dialogId}
+    data-old-resume-trigger
+  >
+    <span class="old-resume__knot" aria-hidden="true"></span>
+    <span class="old-resume__hint" aria-hidden="true">{t(lang, "oldResume.hint")}</span>
+  </button>
+
+  <dialog id={dialogId} class="old-resume__dialog" aria-labelledby={titleId}>
+    <div class="old-resume__panel">
+      <header class="old-resume__titlebar">
+        <span class="old-resume__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <h2 id={titleId} class="old-resume__filename">{t(lang, "oldResume.fileName")}</h2>
+        <button
+          type="button"
+          class="old-resume__close"
+          aria-label={t(lang, "a11y.close")}
+          data-old-resume-close
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path d="M6 6l12 12M18 6 6 18"></path>
+          </svg>
+        </button>
+      </header>
+
+      <div class="old-resume__body">
+        <div class="old-resume__intro">
+          <p>{t(lang, "oldResume.introWhat")}</p>
+          <p>{t(lang, "oldResume.introWhy")}</p>
+          <p>{t(lang, "oldResume.introInterviews")}</p>
+          <p>{t(lang, "oldResume.introPrivacy")}</p>
+        </div>
+
+        <figure class="old-resume__paper">
+          <img
+            src={oldResume.src}
+            width={oldResume.width}
+            height={oldResume.height}
+            alt={t(lang, "oldResume.alt")}
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </div>
+  </dialog>
+</div>
+
+<script>
+  import { setupOldResume } from "../../scripts/oldResume";
+
+  document.querySelectorAll<HTMLElement>("[data-old-resume]").forEach((root) => {
+    const trigger = root.querySelector<HTMLElement>("[data-old-resume-trigger]");
+    const dialog = root.querySelector<HTMLDialogElement>("dialog");
+    if (trigger && dialog) setupOldResume(trigger, dialog);
+  });
+</script>

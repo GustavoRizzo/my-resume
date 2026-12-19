@@ -40,6 +40,9 @@ const experience = z.object({
   company_logo: z.string(),
   company_url: z.url().optional(),
   initial_date: z.string(),
+  // Easter egg: hides the old creative résumé on the timeline line, in the
+  // gap right below this entry. Set it on one entry per language.
+  old_resume_below: z.boolean().optional(),
 });
 
 // One entry per language ("en" / "pt"), whole résumé in each.
